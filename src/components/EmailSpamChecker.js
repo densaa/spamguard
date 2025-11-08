@@ -111,20 +111,17 @@ const EmailSpamChecker = () => {
   return (
     <div style={styles.container}>
       <div style={styles.leftBox}>
-        {/* ✅ Updated heading with separate lines and new color */}
+       
         <h2 style={{ ...styles.heading, color: '#1d4e89' }}>
-          <span style={{ display: 'block' }}>Email</span>
-          <span style={{ display: 'block' }}>Spam Checker</span>
+          <span style={{ display: 'block' }}>Email Checker</span>
         </h2>
 
         <p style={styles.highlightParagraph}>
-          Check the quality of an email address with Our Free Email Spam Checker Tool
+          Check the quality of an email address with Our Free Email Address Checker 
         </p>
 
         <p style={styles.paragraph}>
-          Our free Email Address Spam Checker tool helps prevent spam, save resources, enhance 
-          security, and improve email deliverability by quickly verifying that email addresses are real,
-          not disposable, free, or a typo.
+          With our free Email Address Checker, you can instantly verify that email addresses are valid and error-free, protecting you from spam, saving time, and improving deliverability.
         </p>
 
         <div style={styles.inputContainer}>

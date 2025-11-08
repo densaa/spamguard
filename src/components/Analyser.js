@@ -8,40 +8,8 @@ const Analyser = ({ emailContent, setEmailContent }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // Sample emails data
-  const sampleEmails = [
-    {
-      id: 1,
-      subject: "URGENT: Your account will be suspended!",
-      preview: "Dear user, verify your account to avoid suspension...",
-      fullContent: `Subject: URGENT: Your account will be suspended in 24 hours!
+  
 
-From: security@paypal-security.com  
-To: user@example.com  
-
-Dear PayPal User,
-
-Your account has been temporarily restricted due to suspicious activity. You must verify your account immediately to avoid permanent suspension. Click here to verify: http://phishy.site/verify-paypal
-
-Sincerely,
-PayPal Security Team`
-    },
-    {
-      id: 2,
-      subject: "You've won $1,000,000!",
-      preview: "Congratulations! You've won our grand prize...",
-      fullContent: `Subject: CONGRATULATIONS! You're our 1,000,000th visitor!
-
-From: notifications@lucky-draw.com  
-To: winner@example.com  
-
-YOU'VE WON $1,000,000 in our annual lottery! 
-To claim your prize, send your bank details and $50 processing fee to:
-Western Union to Mr. John Smith, Nigeria.
-
-ACT NOW - Offer expires in 24 hours!`
-    }
-  ];
   useEffect(() => {
     setContent(emailContent || '');
   }, [emailContent]);
@@ -83,19 +51,7 @@ ACT NOW - Offer expires in 24 hours!`
     }
   };
 
-  const handleUseSample = (sampleContent) => {
-    setContent(sampleContent);
-    if (setEmailContent) {
-      setEmailContent(sampleContent);
-    }
-    // Scroll to analyzer after a slight delay
-    setTimeout(() => {
-      document.getElementById("analyser-textarea")?.scrollIntoView({ 
-        behavior: "smooth",
-        block: "start"
-      });
-    }, 100);
-  };
+  
 
   const styles = {
     container: {
@@ -223,7 +179,7 @@ ACT NOW - Offer expires in 24 hours!`
         </p>
 
         <div style={styles.panels}>
-          {/* Left Panel - Input */}
+          
           <div style={styles.leftPanel}>
             <h2 style={styles.panelTitle}>📧 Email Content</h2>
             <textarea
@@ -246,7 +202,7 @@ ACT NOW - Offer expires in 24 hours!`
             </div>
           </div>
 
-          {/* Right Panel - Result */}
+          
           <div style={styles.rightPanel}>
             {error ? (
               <div style={{ color: 'red', textAlign: 'center' }}>

@@ -1,32 +1,33 @@
 import React from 'react';
 import { Upload, Search, Shield, CheckCircle } from 'lucide-react';
-// import {useScrollTo} from './useScrollTo';
+import { Link } from "react-router";
 
+ 
 const HowItWorks = ({id}) => {
   const steps = [
     {
       icon: Upload,
       title: 'Input Email Content',
       description: 'Paste your email content into our secure analyzer. Include the subject, sender, and message body for comprehensive analysis.',
-      color: '#3b82f6' // blue-500
+      color: '#3b82f6' 
     },
     {
       icon: Search,
       title: 'AI Analysis',
       description: 'Our advanced algorithms examine multiple factors including sender reputation, content patterns, links, and linguistic indicators.',
-      color: '#8b5cf6' // purple-500
+      color: '#8b5cf6' 
     },
     {
       icon: Shield,
       title: 'Risk Assessment',
       description: 'The system generates a comprehensive risk score and identifies specific threat indicators with detailed explanations.',
-      color: '#f97316' // orange-500
+      color: '#f97316' 
     },
     {
       icon: CheckCircle,
       title: 'Get Results',
       description: 'Receive instant feedback with confidence scores, security recommendations, and actionable insights to stay protected.',
-      color: '#22c55e' // green-500
+      color: '#22c55e' 
     }
   ];
 
@@ -131,6 +132,7 @@ const HowItWorks = ({id}) => {
       opacity: 0.9,
       marginBottom: '24px'
     },
+    
     ctaButton: {
       display: 'inline-block',
       backgroundColor: 'white',
@@ -144,7 +146,9 @@ const HowItWorks = ({id}) => {
       transition: 'background-color 0.3s ease'
     }
   };
-
+const handleHover = (e, hover) => {
+    e.target.style.color = hover ? styles.linkHover.color : styles.link.color;
+  };
   const [hoveredIndex, setHoveredIndex] = React.useState(null);
 
   return (
@@ -186,11 +190,14 @@ const HowItWorks = ({id}) => {
           <p style={styles.ctaText}>
             Try our analyzer with sample emails or paste your own content to see our AI in action.
           </p>
-          <a href="#analyzer" style={styles.ctaButton}
+          <Link to="/analyser" style={styles.ctaButton}
              onMouseEnter={e => e.currentTarget.style.backgroundColor = '#f3f4f6'}
-             onMouseLeave={e => e.currentTarget.style.backgroundColor = 'white'}>
+             onMouseLeave={e => e.currentTarget.style.backgroundColor = 'white'}
+             onMouseOver={e => handleHover(e, true)}
+             onMouseOut={e => handleHover(e, false)}>
             Start Analyzing Now
-          </a>
+          </Link>
+          
         </div>
       </div>
     </section>

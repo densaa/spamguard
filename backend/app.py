@@ -7,25 +7,24 @@ from nltk.stem import PorterStemmer
 import string
 import re
 
-# Initialize Flask app
+
 app = Flask(__name__, static_folder="../build", static_url_path="")
 CORS(app)
 
-# Download NLTK data (if not already present)
+
 nltk.download('punkt')
 nltk.download('stopwords')
 
-# Initialize stemmer
+
 ps = PorterStemmer()
 
-# Load ML model and vectorizer
+
 try:
     model = pickle.load(open('models/model1.pkl', 'rb'))
     vectorizer = pickle.load(open('models/vectorizer1.pkl', 'rb'))
 except Exception as e:
     raise RuntimeError(f"Failed to load model or vectorizer: {str(e)}")
 
-# ✅ Exact preprocessing logic from training phase
 def preprocess_text(text):
     text = text.lower()
     text = nltk.word_tokenize(text)
@@ -50,7 +49,7 @@ def preprocess_text(text):
 
     return " ".join(y)
 
-# 🔍 Keyword-based scoring logic
+
 def calculate_confidence_score(email_content):
     indicators = []
     confidence_score = 0
@@ -133,7 +132,7 @@ def calculate_confidence_score(email_content):
             "details": "Often used to grab attention in spam emails"
         })
 
-    confidence = min(95, max(5, confidence_score if confidence_score > 0 else 15))
+    confidence = min(95, max(5, confidence_score if confidence_score > 0 else 5))
 
     return {
         "confidence": confidence,
@@ -141,7 +140,6 @@ def calculate_confidence_score(email_content):
         "indicators": indicators
     }
 
-# Serve React frontend
 @app.route('/')
 def serve():
     return send_from_directory(app.static_folder, 'index.html')
@@ -151,9 +149,14 @@ def serve_analyser():
     return send_from_directory(app.static_folder, 'index.html')
 
 
-# In app.py
 users = {
-    "admin@example.com": "password123"  # Demo only - hash passwords in production
+    "admin@example.com": "password123" ,
+    "abc@gmail.com":"abcdef",
+    "rija@gmail.com":"rija",
+    "sita@gmail.com":"sita",
+    "gita@gmail.com":"gita"
+     
+      
 }
 
 @app.route('/login', methods=['POST'])
@@ -171,28 +174,28 @@ def login():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
     
-# 🚀 Prediction route with hybrid analysis
+
 @app.route('/predict', methods=['POST'])
 def predict():
     try:
         data = request.get_json()
         message = data['message']
 
-        # Preprocess & transform for model
+        
         processed_text = preprocess_text(message)
         X = vectorizer.transform([processed_text])
 
-        # Predict with model
+        
         prediction = model.predict(X)[0]
         probabilities = model.predict_proba(X)[0]
         model_confidence = max(probabilities) * 100
 
         result = "Spam" if prediction == 1 else "Not Spam"
 
-        # Content-based scoring
+        
         keyword_score = calculate_confidence_score(message)
 
-        # Combine scores
+        
         final_confidence = max(model_confidence, keyword_score['confidence']) if prediction == 1 else min(model_confidence, 100 - keyword_score['confidence'])
 
         return jsonify({

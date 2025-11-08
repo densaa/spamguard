@@ -8,12 +8,15 @@ import HowItWorks from "./components/HowItWorks";
 import Footer from "./components/Footer";
 import SampleEmails from "./components/SampleEmails";
 import Analyser from "./components/Analyser";
-
+import ScrollToTop from "./components/ScrollToTop";
+import ScrollToHash from "./components/ScrollToHash";
 function App() {
   const [emailContent, setEmailContent] = useState("");
   const [isAuthenticated, setIsAuthenticated] = useState(
-    localStorage.getItem('isAuthenticated') === 'true'
-  );
+  localStorage.getItem('isAuthenticated') === 'true'
+);
+
+
 
   const handleSelectEmail = (email) => {
     setEmailContent(email);
@@ -33,6 +36,8 @@ function App() {
 
   return (
     <Router>
+       <ScrollToTop /> 
+        <ScrollToHash /> 
       {isAuthenticated ? (
         <>
           <Header />

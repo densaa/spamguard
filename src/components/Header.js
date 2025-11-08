@@ -1,6 +1,6 @@
 import React from "react";
-import { Link } from "react-router";
-
+import { Link,useNavigate  } from "react-router";
+import groupImage from './Group 484.png';
 function Header() {
   const handleClick = (id) => {
     const element = document.getElementById(id);
@@ -11,8 +11,23 @@ function Header() {
 
   const handleLogout = () => {
     localStorage.removeItem('isAuthenticated');
-    window.location.href = '/'; // Full page reload to reset state
+    window.location.href = '/'; 
+          console.log(groupImage);
+
   };
+  const navigate = useNavigate();
+  const navigateToSection = (sectionId) => {
+  if (window.location.pathname === "/") {
+    
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  } else {
+    
+    navigate(`/#${sectionId}`);
+  }
+};
 
   const styles = {
     wrapper: {
@@ -88,19 +103,14 @@ function Header() {
   return (
     <div style={styles.wrapper}>
       <header style={styles.header}>
-        {/* Left: Logo with Icon */}
+        
         <div style={styles.logoContainer}>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            style={styles.logoIcon}
-            viewBox="0 0 24 24"
-          >
-            <path d="M12 2L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-3zM12 20c-3.87-1.08-7-5.04-7-9V6.3l7-2.33 7 2.33V11c0 3.96-3.13 7.92-7 9z" />
-          </svg>
+         
+          <img src={groupImage} alt="logo" width="80" />
           <span style={styles.logoText}>SpamGuard</span>
         </div>
 
-        {/* Right: Navigation - Only show when authenticated */}
+        
         {localStorage.getItem('isAuthenticated') && (
           <nav style={styles.nav}>
             <Link 
@@ -111,8 +121,8 @@ function Header() {
             >
               Analyze
             </Link>
-            <Link
-              to="/#features"
+            {/* <Link
+              to="/features"
               style={styles.link}
               onMouseOver={e => handleHover(e, true)}
               onMouseOut={e => handleHover(e, false)}
@@ -136,7 +146,33 @@ function Header() {
               }}
             >
               How It Works
-            </Link>
+            </Link> */}
+            <Link
+  to="/"
+  style={styles.link}
+  onClick={(e) => {
+    e.preventDefault();
+    navigateToSection("features");
+  }}
+  onMouseOver={(e) => handleHover(e, true)}
+  onMouseOut={(e) => handleHover(e, false)}
+>
+  Features
+</Link>
+
+<Link
+  to="/"
+  style={styles.link}
+  onClick={(e) => {
+    e.preventDefault();
+    navigateToSection("how-it-works");
+  }}
+  onMouseOver={(e) => handleHover(e, true)}
+  onMouseOut={(e) => handleHover(e, false)}
+>
+  How It Works
+</Link>
+
             <button
               style={styles.logoutButton}
               onClick={handleLogout}

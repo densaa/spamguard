@@ -1,42 +1,33 @@
 import React from 'react';
-import { Shield, Zap, Eye, Brain, Lock, TrendingUp } from 'lucide-react';
+import { Zap, Eye, Brain, Lock } from 'lucide-react';
 const FeatureSection = ({id}) => {
    
   const features = [
     {
       icon: Brain,
       title: 'AI-Powered Detection',
-      description: 'Advanced machine learning algorithms analyze email patterns, content, and metadata to identify sophisticated spam and phishing attempts.'
+      description: 'Advanced machine learning algorithms analyze email content to identify sophisticated spam and phishing attempts.'
     },
     {
       icon: Zap,
       title: 'Real-Time Analysis',
-      description: 'Get instant results with our lightning-fast analysis engine. No waiting, no delays - immediate security insights.'
+      description: 'Get instant results with our lightning-fast analysis engine along with the confidence score. No waiting, no delays - immediate security insights.'
     },
     {
       icon: Eye,
       title: 'Detailed Insights',
-      description: 'Comprehensive analysis reports showing exactly why an email was flagged, with confidence scores and risk assessments.'
+      description: 'Comprehensive analysis reports showing exactly why an email was flagged, with confidence scores.'
     },
     {
       icon: Lock,
       title: 'Privacy Protected',
-      description: 'All analysis happens locally in your browser. Your emails never leave your device, ensuring complete privacy.'
+      description: 'All analysis happens locally in your browser. Your information remains safe.'
     },
-    {
-      icon: Shield,
-      title: 'Multi-Layer Security',
-      description: 'Combines multiple detection techniques including sender verification, content analysis, and link validation.'
-    },
-    {
-      icon: TrendingUp,
-      title: 'Continuous Learning',
-      description: 'Our algorithms continuously improve by learning from new spam patterns and emerging threats.'
-    }
+    
   ];
   const styles = {
     container: {
-      maxWidth: '1200px',
+      maxWidth: '1100px',
       margin: '0 auto',
       padding: '40px 20px'
     },
@@ -58,7 +49,7 @@ const FeatureSection = ({id}) => {
     },
     grid: {
       display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
       gap: '24px',
       marginTop: '30px'
     },

@@ -53,54 +53,39 @@ Congratulations once again!`,
     {
       type: 'Legitimate',
       message: 'Your order confirmation #12345...',
-      content: `Subject: Your order confirmation #12345
+      content: `Subject: Lunch Meeting Reminder
 
-From: orders@amazon.com
-To: customer@example.com
+From: colleague@company.com
+To: user@example.com
 
-Hello,
+Hi,
 
-Thank you for your order! Here are the details:
+This is a reminder about our lunch meeting tomorrow at 12:30 PM.  
+We’ll meet at the office cafeteria.
 
-Order #12345
-Date: December 19, 2024
-Total: $49.99
-
-Items:
-- Wireless Headphones (1x) - $49.99
-
-Estimated delivery: December 22, 2024
-
-Track your package: [Amazon Tracking Link]
-
-Thanks for shopping with us!
-
-Amazon Customer Service`,
+Best,  
+John
+`,
       tag: 'Legitimate',
       alert: false
     },
     {
       type: 'Fake Urgency',
       message: 'FINAL NOTICE: Tax refund expires today...',
-      content: `Subject: FINAL NOTICE: Your tax refund of $2,847.50 expires TODAY
+      content: `Subject: 🚨 Immediate Action Required: Account Locked
+From: alert@secure-bank.com
 
-From: irs-refund@taxrefund-gov.net
-To: taxpayer@example.com
+Dear Customer,
+We’ve temporarily locked your account due to suspicious activity detected on your last transaction.
+To restore full access, please verify your account information within 30 minutes by clicking the secure link below.
+If we don’t receive your verification in time, your account may be permanently disabled for security reasons.
 
-FINAL NOTICE - IMMEDIATE ACTION REQUIRED
+Please act quickly to avoid interruption of your online banking services.
 
-The IRS has approved your tax refund of $2,847.50. This refund will expire at midnight tonight if not claimed.
+https://example.com/verify?ref=SECURE-12345
 
-CLICK HERE TO CLAIM YOUR REFUND NOW: http://irs-refund.fake-site.org
-
-Required information:
-- Social Security Number
-- Bank routing number
-- Account number
-
-This is your final opportunity. Do not let your refund expire!
-
-IRS Automated System`,
+Thank you for your prompt attention,
+Secure Bank Customer Support`,
       tag: 'Spam',
       alert: true
     }
@@ -208,7 +193,7 @@ IRS Automated System`,
             </div>
             <button
               style={buttonStyle}
-              onClick={() => onSelectEmail(email.content)} // ✅ Functionality added here
+              onClick={() => onSelectEmail(email.content)} 
             >
               <MdEmail size={20} />
               Analyze This Email

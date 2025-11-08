@@ -80,7 +80,7 @@ button:disabled {
   margin-top: 1rem;
 }
 
-/* Sample Emails Section */
+
 .sample-emails-section {
   margin-top: 3rem;
   padding: 2rem;
@@ -141,7 +141,7 @@ button:disabled {
   background: #1d4ed8;
 }
 
-/* Responsive adjustments */
+
 @media (max-width: 768px) {
   .sample-emails-grid {
     grid-template-columns: 1fr;

@@ -1,8 +1,8 @@
-// components/Login.js
+
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router';
-import './Login.css'; // You'll create this for styling
+import './Login.css'; 
 
 const Login = ({ setIsAuthenticated }) => {
   const [email, setEmail] = useState('');
@@ -63,18 +63,10 @@ const Login = ({ setIsAuthenticated }) => {
           
           <div className="divider"></div>
           
-          <button 
-            type="button" 
-            className="create-account-button"
-            onClick={() => alert('Registration will be added later')}
-          >
-            Create New Account
-          </button>
+         
         </form>
         
-        <p className="create-page-text">
-          <a href="#">Forgot password?</a>
-        </p>
+        
       </div>
     </div>
   );
